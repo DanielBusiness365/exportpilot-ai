@@ -5,496 +5,188 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ExportPilot AI | Global Trade Intelligence</title>
-<meta name="description" content="AI-powered market intelligence, buyer discovery and international trade planning for ambitious businesses.">
+<meta name="description" content="Discover international markets, identify buyers and plan global expansion with ExportPilot AI.">
 
 <style>
 :root {
-  --navy: #101d35;
-  --deep: #091326;
-  --blue: #2563eb;
-  --light-blue: #eaf2ff;
-  --text: #18243a;
-  --muted: #68758a;
-  --white: #ffffff;
-  --border: #e5eaf2;
+  --navy:#081426;
+  --navy2:#102442;
+  --blue:#3478f6;
+  --cyan:#57c9ed;
+  --ink:#14243b;
+  --muted:#75849a;
+  --line:#e6ebf2;
+  --bg:#f4f7fb;
 }
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: var(--text);
-  background: #fff;
-  line-height: 1.6;
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);line-height:1.6;background:white}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+.container{width:min(1200px,91%);margin:auto}
+nav{height:78px;background:#fff;display:flex;align-items:center;position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;font-weight:850;letter-spacing:-1.2px;color:var(--navy)}
+.logo span{color:var(--blue)}
+.navlinks{display:flex;align-items:center;gap:30px;font-size:13px;font-weight:650;color:#526179}
+.navlinks a:hover{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 21px;border-radius:7px;background:var(--blue);color:white;font-size:13px;font-weight:750;border:1px solid var(--blue);transition:.2s}
+.btn:hover{background:#1d5bd2;transform:translateY(-2px)}
+.btn-light{background:white;color:var(--navy);border-color:white}
+.btn-light:hover{background:#eaf1ff}
+.btn-ghost{background:transparent;border-color:#ffffff55;color:white}
+.btn-ghost:hover{background:#ffffff12}
+.menu{display:none;background:none;border:0;font-size:26px;color:var(--navy)}
+.hero{background:radial-gradient(ellipse at 75% 40%,#183e70 0%,transparent 43%),linear-gradient(125deg,#071326,#102747 68%,#0a1930);color:white;position:relative;overflow:hidden;padding:92px 0 95px}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:55px 55px;mask-image:linear-gradient(90deg,transparent,#000)}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:.86fr 1.14fr;gap:45px;align-items:center}
+.eyebrow{font-size:11px;letter-spacing:2.2px;text-transform:uppercase;font-weight:800;color:#81b5ff;margin-bottom:20px}
+.hero h1{font-size:clamp(43px,5vw,66px);line-height:1.06;letter-spacing:-3px;margin-bottom:24px}
+.hero h1 span{color:#78aaff}
+.hero-copy{font-size:16px;color:#c0cee1;max-width:480px;margin-bottom:29px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-note{margin-top:22px;color:#a9bad1;font-size:11px}
+.hero-note span{color:#7fe0c1}
+.map-panel{position:relative;min-width:0}
+.map-frame{background:linear-gradient(145deg,#142f53dd,#0b1c34ee);border:1px solid #ffffff25;border-radius:16px;padding:20px;box-shadow:0 30px 90px #0005;overflow:hidden}
+.map-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.map-heading strong{font-size:13px}
+.live-label{font-size:9px;letter-spacing:1px;color:#7fe0c1;background:#1b5c5366;border:1px solid #3caa8866;padding:5px 9px;border-radius:30px}
+.map-sub{font-size:10px;color:#91a8c7}
+.world{width:100%;height:auto;display:block;margin:12px 0 5px}
+.land{fill:#23466d;stroke:#4773a0;stroke-width:1.1}
+.route{fill:none;stroke:#57c9ed;stroke-width:1.6;stroke-dasharray:5 5;opacity:.85}
+.route2{fill:none;stroke:#7da9ff;stroke-width:1.3;opacity:.7}
+.node{fill:#72d9f2;stroke:#fff;stroke-width:2}
+.map-legend{display:flex;gap:19px;flex-wrap:wrap;font-size:10px;color:#b8c9df}
+.map-legend span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#65d6ed;margin-right:6px}
+.map-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:15px}
+.map-stat{background:#ffffff0c;border:1px solid #ffffff16;padding:11px;border-radius:8px}
+.map-stat small{display:block;color:#9fb1c9;font-size:9px}
+.map-stat strong{font-size:17px;color:white}
+.floating-note{position:absolute;bottom:-18px;left:-25px;background:white;color:var(--ink);padding:12px 15px;border-radius:9px;box-shadow:0 12px 30px #0003;font-size:11px}
+.floating-note strong{display:block;color:#168d6b;font-size:13px}
+.trust{border-bottom:1px solid var(--line);padding:25px 0}
+.trust-inner{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+.trust-label{font-size:10px;color:#8793a5;font-weight:750;letter-spacing:1.3px;text-transform:uppercase}
+.trust-item{font-size:12px;font-weight:750;color:#65738a}
+.section{padding:88px 0}
+.heading{text-align:center;max-width:690px;margin:0 auto 45px}
+.heading .eyebrow{color:var(--blue);margin-bottom:12px}
+.heading h2{font-size:clamp(29px,4vw,42px);letter-spacing:-1.5px;line-height:1.17;color:var(--navy);margin-bottom:14px}
+.heading p{font-size:14px;color:var(--muted)}
+.dashboard-section{background:var(--bg)}
+.dash-shell{background:white;border:1px solid #dfe6ef;border-radius:14px;overflow:hidden;box-shadow:0 22px 65px #142c4b12}
+.dash-topbar{height:57px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px}
+.dash-brand{font-size:13px;font-weight:800;color:var(--navy)}
+.dash-brand span{color:var(--blue)}
+.dash-actions{display:flex;gap:8px;align-items:center}
+.dash-pill{font-size:9px;font-weight:800;padding:6px 10px;border-radius:30px;background:#eaf2ff;color:#2861bd}
+.dash-date{font-size:10px;color:#8290a3}
+.dash-body{display:grid;grid-template-columns:175px 1fr;min-height:420px}
+.dash-side{background:#f9fbfe;border-right:1px solid var(--line);padding:22px 14px}
+.side-label{font-size:9px;letter-spacing:1px;color:#9aa6b7;font-weight:800;margin:16px 8px 8px}
+.side-link{padding:9px 10px;border-radius:6px;font-size:11px;color:#64738a;margin:3px 0}
+.side-link.active{background:#eaf2ff;color:#2461cb;font-weight:800}
+.dash-main{padding:24px;min-width:0}
+.dash-welcome{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:20px}
+.dash-welcome h3{font-size:18px;color:var(--navy)}
+.dash-welcome p{font-size:10px;color:var(--muted)}
+.dash-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:15px}
+.metric{border:1px solid var(--line);border-radius:8px;padding:14px}
+.metric small{font-size:10px;color:var(--muted)}
+.metric strong{display:block;font-size:23px;color:var(--navy);margin:4px 0}
+.metric em{font-size:9px;color:#14966d;font-style:normal;font-weight:750}
+.dash-lower{display:grid;grid-template-columns:1.35fr .85fr;gap:13px}
+.panel{border:1px solid var(--line);border-radius:9px;padding:17px;min-width:0}
+.panel-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:13px}
+.panel-head strong{font-size:11px;color:var(--navy)}
+.panel-head span{font-size:9px;color:var(--muted)}
+.chart-svg{width:100%;height:auto;display:block}
+.country{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #edf0f5;font-size:10px}
+.country:last-child{border:0}
+.country strong{font-size:10px;color:var(--navy)}
+.country span{color:#73839a}
+.country i{font-style:normal;color:#168d6b;font-weight:750}
+.dash-bottom{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:13px}
+.buyer-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #edf0f5;font-size:10px}
+.buyer-row:last-child{border:0}
+.buyer-name{font-weight:750;color:#253751}
+.buyer-type{display:block;color:#8290a3;font-size:9px}
+.buyer-status{font-size:9px;color:#168d6b;background:#e8f7f1;padding:4px 7px;border-radius:20px}
+.disclaimer{font-size:9px;color:#9aa5b4;margin-top:13px}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.feature{border:1px solid var(--line);border-radius:11px;padding:25px 21px;transition:.2s;background:white}
+.feature:hover{transform:translateY(-5px);box-shadow:0 16px 35px #142c4b12;border-color:#b8d0fa}
+.feature-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:10px;background:#eaf2ff;color:var(--blue);font-size:21px;margin-bottom:19px}
+.feature h3{font-size:16px;color:var(--navy);margin-bottom:9px}
+.feature p{font-size:12px;color:var(--muted);min-height:76px}
+.feature a{display:inline-block;margin-top:15px;color:var(--blue);font-size:11px;font-weight:800}
+.feature-number{font-size:10px;color:#aab5c4;font-weight:800;letter-spacing:1px;margin-bottom:12px}
+.dark{background:#09172b;color:white}
+.dark .heading h2{color:white}
+.dark .heading p{color:#aabbd1}
+.market-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.market-card{position:relative;overflow:hidden;padding:32px;border:1px solid #ffffff20;border-radius:12px;background:linear-gradient(145deg,#142c4b,#0d1d34)}
+.market-card:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #ffffff12;border-radius:50%;right:-55px;top:-60px;box-shadow:0 0 0 25px #ffffff05,0 0 0 50px #ffffff03}
+.flag{font-size:29px;margin-bottom:14px}
+.market-card h3{font-size:23px;margin-bottom:9px}
+.market-card p{font-size:13px;color:#b4c5da;max-width:440px}
+.market-points{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.market-points span{font-size:10px;border:1px solid #ffffff26;padding:7px 10px;border-radius:5px;color:#d9e6f7}
+.process{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.process-card{padding:25px;border-left:2px solid #b9d2fa}
+.process-num{font-size:11px;color:var(--blue);font-weight:850;letter-spacing:1px;margin-bottom:12px}
+.process-card h3{font-size:18px;color:var(--navy);margin-bottom:8px}
+.process-card p{font-size:13px;color:var(--muted)}
+.pricing{background:#f5f8fc}
+.price-card{max-width:650px;margin:auto;text-align:center;background:white;border:1px solid var(--line);border-radius:13px;padding:37px}
+.price-card h3{font-size:23px;color:var(--navy)}
+.price-card p{font-size:13px;color:var(--muted);margin:12px 0}
+.price-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left;max-width:460px;margin:25px auto}
+.price-list span{font-size:12px;color:#53627a}
+.price-list span:before{content:"✓";color:#168d6b;font-weight:900;margin-right:8px}
+.cta{background:linear-gradient(115deg,#102545,#225cc1);color:white;text-align:center;padding:75px 20px}
+.cta .eyebrow{color:#a9cbff}
+.cta h2{font-size:clamp(30px,4vw,43px);letter-spacing:-1.4px;margin-bottom:12px}
+.cta p{font-size:14px;color:#d1e0f6;margin-bottom:25px}
+footer{background:#071121;color:#9eafc5;padding:42px 0}
+.footer-inner{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
+footer .logo{color:white}
+footer p{font-size:11px;margin-top:8px}
+.footer-links{display:flex;gap:22px;flex-wrap:wrap;font-size:11px}
+.footer-links a:hover{color:white}
+@media(max-width:950px){
+ .hero-grid{grid-template-columns:1fr;gap:55px}
+ .map-panel{max-width:700px}
+ .features{grid-template-columns:1fr 1fr}
+ .dash-grid{grid-template-columns:1fr 1fr}
 }
-
-a { text-decoration: none; color: inherit; }
-
-button { font: inherit; cursor: pointer; }
-
-.container {
-  width: min(1160px, 90%);
-  margin: auto;
+@media(max-width:700px){
+ .menu{display:block}
+ .navlinks{display:none;position:absolute;top:77px;left:0;width:100%;background:white;padding:22px 5%;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}
+ .navlinks.open{display:flex}
+ .hero{padding:70px 0}
+ .hero h1{letter-spacing:-2px}
+ .floating-note{left:5px}
+ .trust-inner{justify-content:center;text-align:center}
+ .dash-body{grid-template-columns:1fr}
+ .dash-side{display:none}
+ .dash-main{padding:13px}
+ .dash-lower,.dash-bottom{grid-template-columns:1fr}
+ .market-grid,.process{grid-template-columns:1fr}
+ .section{padding:65px 0}
+ .price-list{grid-template-columns:1fr}
 }
-
-nav {
-  height: 76px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--border);
-  background: white;
-  position: sticky;
-  top: 0;
-  z-index: 20;
-}
-
-.logo {
-  font-size: 21px;
-  font-weight: 800;
-  letter-spacing: -1px;
-  color: var(--navy);
-}
-
-.logo span { color: var(--blue); }
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 30px;
-  font-size: 14px;
-  font-weight: 600;
-  color: #46536a;
-}
-
-.nav-links a:hover { color: var(--blue); }
-
-.btn {
-  display: inline-block;
-  padding: 12px 21px;
-  border-radius: 7px;
-  background: var(--blue);
-  color: white;
-  font-weight: 700;
-  font-size: 14px;
-  transition: .2s;
-  border: 1px solid var(--blue);
-}
-
-.btn:hover {
-  background: #1749bb;
-  transform: translateY(-2px);
-}
-
-.btn-outline {
-  background: transparent;
-  color: white;
-  border-color: #ffffff70;
-}
-
-.btn-outline:hover {
-  background: #ffffff18;
-}
-
-.menu-toggle {
-  display: none;
-  background: none;
-  border: 0;
-  font-size: 25px;
-  color: var(--navy);
-}
-
-.hero {
-  background:
-    radial-gradient(ellipse at 85% 25%, #244b87 0%, transparent 38%),
-    linear-gradient(120deg, #091326, #142b4d 70%, #101d35);
-  color: white;
-  padding: 105px 0 100px;
-  overflow: hidden;
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 65px;
-}
-
-.eyebrow {
-  color: #8db8ff;
-  font-size: 12px;
-  letter-spacing: 2px;
-  font-weight: 800;
-  text-transform: uppercase;
-  margin-bottom: 22px;
-}
-
-.hero h1 {
-  font-size: clamp(40px, 5.2vw, 64px);
-  line-height: 1.08;
-  letter-spacing: -2.5px;
-  margin-bottom: 24px;
-}
-
-.hero h1 span { color: #79aaff; }
-
-.hero p {
-  color: #c4d0e2;
-  font-size: 17px;
-  max-width: 510px;
-  margin-bottom: 32px;
-}
-
-.hero-actions {
-  display: flex;
-  gap: 13px;
-  flex-wrap: wrap;
-}
-
-.hero-note {
-  font-size: 12px;
-  color: #aebed4;
-  margin-top: 22px;
-}
-
-.dashboard {
-  background: #fff;
-  color: var(--text);
-  border-radius: 13px;
-  padding: 22px;
-  box-shadow: 0 30px 80px #0006;
-  transform: perspective(1200px) rotateY(-5deg);
-}
-
-.dash-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 15px;
-  margin-bottom: 20px;
-}
-
-.dash-top strong { font-size: 14px; }
-
-.status {
-  font-size: 10px;
-  color: #16865b;
-  background: #e7f8ef;
-  padding: 5px 9px;
-  border-radius: 20px;
-  font-weight: 700;
-}
-
-.dash-label {
-  font-size: 11px;
-  color: var(--muted);
-  font-weight: 700;
-  margin-bottom: 5px;
-}
-
-.dash-number {
-  font-size: 28px;
-  font-weight: 800;
-  color: var(--navy);
-}
-
-.dash-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-bottom: 20px;
-}
-
-.dash-card {
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 14px;
-  background: #fbfcff;
-}
-
-.dash-card small { color: var(--muted); }
-
-.dash-chart {
-  height: 115px;
-  display: flex;
-  align-items: end;
-  gap: 9px;
-  border-bottom: 1px solid var(--border);
-  padding: 0 12px;
-  margin-top: 12px;
-}
-
-.bar {
-  flex: 1;
-  background: linear-gradient(#6ba3ff, #2563eb);
-  border-radius: 4px 4px 0 0;
-}
-
-.market-list {
-  display: grid;
-  gap: 10px;
-}
-
-.market-row {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.market-row span:last-child {
-  color: #16865b;
-  font-weight: 700;
-}
-
-.trust {
-  border-bottom: 1px solid var(--border);
-  padding: 28px 0;
-  text-align: center;
-}
-
-.trust p {
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  margin-bottom: 17px;
-}
-
-.trust-items {
-  display: flex;
-  justify-content: center;
-  gap: 45px;
-  flex-wrap: wrap;
-  color: #65738a;
-  font-weight: 700;
-  font-size: 14px;
-}
-
-section { padding: 90px 0; }
-
-.section-heading {
-  text-align: center;
-  max-width: 680px;
-  margin: 0 auto 48px;
-}
-
-.section-heading .eyebrow { margin-bottom: 12px; }
-
-.section-heading h2 {
-  font-size: clamp(29px, 4vw, 42px);
-  line-height: 1.2;
-  letter-spacing: -1.4px;
-  color: var(--navy);
-  margin-bottom: 15px;
-}
-
-.section-heading p { color: var(--muted); }
-
-.features-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
-}
-
-.feature {
-  border: 1px solid var(--border);
-  padding: 27px 22px;
-  border-radius: 11px;
-  background: white;
-  transition: .2s;
-}
-
-.feature:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 15px 35px #12284a12;
-  border-color: #b8d0fa;
-}
-
-.feature-icon {
-  width: 46px;
-  height: 46px;
-  background: var(--light-blue);
-  color: var(--blue);
-  display: grid;
-  place-items: center;
-  border-radius: 10px;
-  font-size: 22px;
-  margin-bottom: 20px;
-}
-
-.feature h3 {
-  font-size: 17px;
-  margin-bottom: 10px;
-  color: var(--navy);
-}
-
-.feature p {
-  font-size: 13px;
-  color: var(--muted);
-  margin-bottom: 18px;
-}
-
-.feature a {
-  font-size: 13px;
-  color: var(--blue);
-  font-weight: 700;
-}
-
-.dark-section {
-  background: var(--deep);
-  color: white;
-}
-
-.dark-section .section-heading h2 { color: white; }
-.dark-section .section-heading p { color: #b3c1d5; }
-
-.market-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 22px;
-}
-
-.market-card {
-  border: 1px solid #ffffff24;
-  background: #ffffff09;
-  border-radius: 12px;
-  padding: 30px;
-}
-
-.market-card .flag { font-size: 30px; margin-bottom: 16px; }
-
-.market-card h3 { font-size: 22px; margin-bottom: 10px; }
-
-.market-card p { color: #b9c8dc; font-size: 14px; }
-
-.market-card ul {
-  margin: 18px 0 0 18px;
-  color: #d7e2f1;
-  font-size: 13px;
-}
-
-.market-card li { margin: 7px 0; }
-
-.steps {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
-}
-
-.step { padding: 25px; border-left: 2px solid #d7e5fc; }
-
-.step-number {
-  color: var(--blue);
-  font-size: 13px;
-  font-weight: 800;
-  margin-bottom: 12px;
-}
-
-.step h3 { font-size: 19px; margin-bottom: 9px; }
-
-.step p { color: var(--muted); font-size: 14px; }
-
-.pricing {
-  background: #f5f8fd;
-}
-
-.pricing-card {
-  max-width: 600px;
-  margin: auto;
-  padding: 38px;
-  border-radius: 13px;
-  background: white;
-  border: 1px solid var(--border);
-  text-align: center;
-}
-
-.pricing-card h3 { font-size: 23px; margin-bottom: 12px; }
-
-.pricing-card p { color: var(--muted); margin-bottom: 22px; }
-
-.pricing-card ul {
-  text-align: left;
-  list-style: none;
-  margin: 25px auto;
-  max-width: 350px;
-  color: #46536a;
-  font-size: 14px;
-}
-
-.pricing-card li { margin: 12px 0; }
-
-.pricing-card li::before {
-  content: "✓";
-  color: #16865b;
-  font-weight: 800;
-  margin-right: 10px;
-}
-
-.cta {
-  background: linear-gradient(110deg, #102448, #2563eb);
-  color: white;
-  text-align: center;
-  padding: 75px 20px;
-}
-
-.cta h2 {
-  font-size: clamp(30px, 4vw, 43px);
-  margin-bottom: 14px;
-}
-
-.cta p { color: #d9e5f8; margin-bottom: 27px; }
-
-footer {
-  background: #080f1d;
-  color: #b8c5d8;
-  padding: 40px 0;
-}
-
-.footer-content {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-footer .logo { color: white; }
-footer p { font-size: 12px; margin-top: 10px; }
-.footer-links { display: flex; gap: 20px; font-size: 13px; }
-
-@media(max-width: 900px) {
-  .hero-grid { grid-template-columns: 1fr; }
-  .dashboard { transform: none; max-width: 600px; }
-  .features-grid { grid-template-columns: 1fr 1fr; }
-}
-
-@media(max-width: 650px) {
-  .menu-toggle { display: block; }
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 76px;
-    left: 0;
-    width: 100%;
-    padding: 24px;
-    background: white;
-    flex-direction: column;
-    align-items: flex-start;
-    border-bottom: 1px solid var(--border);
-  }
-  .nav-links.open { display: flex; }
-  .nav-links .btn { width: 100%; text-align: center; }
-  .hero { padding: 75px 0; }
-  .hero h1 { letter-spacing: -1.5px; }
-  .features-grid, .market-grid, .steps { grid-template-columns: 1fr; }
-  .trust-items { gap: 17px; }
-  section { padding: 65px 0; }
-  .footer-content { flex-direction: column; }
+@media(max-width:430px){
+ .features{grid-template-columns:1fr}
+ .map-stats{gap:5px}
+ .map-stat{padding:8px}
+ .map-stat strong{font-size:14px}
+ .hero-actions .btn{width:100%}
+ .dash-grid{gap:7px}
+ .metric{padding:10px}
+ .metric strong{font-size:19px}
 }
 </style>
 </head>
@@ -502,238 +194,330 @@ footer p { font-size: 12px; margin-top: 10px; }
 <body>
 
 <nav>
-  <div class="container" style="display:flex;align-items:center;justify-content:space-between;width:90%;">
-    <a href="#" class="logo">ExportPilot<span> AI</span></a>
-    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Open navigation">☰</button>
-    <div class="nav-links" id="navLinks">
-      <a href="#features">Solutions</a>
-      <a href="#markets">Markets</a>
-      <a href="#how">How it works</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#contact" class="btn">Get started →</a>
-    </div>
+ <div class="container nav-inner">
+  <a class="logo" href="#">ExportPilot<span> AI</span></a>
+  <button class="menu" onclick="toggleMenu()" aria-label="Toggle navigation">☰</button>
+  <div class="navlinks" id="navlinks">
+   <a href="#platform">Platform</a>
+   <a href="#solutions">Solutions</a>
+   <a href="#markets">Markets</a>
+   <a href="#how">How it works</a>
+   <a href="#pricing">Pricing</a>
+   <a href="#contact" class="btn">Get started →</a>
   </div>
+ </div>
 </nav>
 
 <header class="hero">
-  <div class="container hero-grid">
-    <div>
-      <div class="eyebrow">GLOBAL TRADE. INTELLIGENTLY CONNECTED.</div>
-      <h1>Take your business <span>beyond borders.</span></h1>
-      <p>
-        Discover international opportunities, identify potential buyers
-        and simplify global expansion with AI-powered trade intelligence.
-      </p>
-      <div class="hero-actions">
-        <a href="#contact" class="btn">Explore the platform →</a>
-        <a href="#features" class="btn btn-outline">Discover solutions</a>
-      </div>
-      <div class="hero-note">Built for ambitious businesses. Starting with UK–China trade.</div>
-    </div>
-
-    <div class="dashboard">
-      <div class="dash-top">
-        <strong>Global Trade Intelligence</strong>
-        <span class="status">● DEMO PREVIEW</span>
-      </div>
-      <div class="dash-grid">
-        <div class="dash-card">
-          <div class="dash-label">Market opportunities</div>
-          <div class="dash-number">Global</div>
-          <small>Explore new markets</small>
-        </div>
-        <div class="dash-card">
-          <div class="dash-label">Trade coverage</div>
-          <div class="dash-number">UK ↔ CN</div>
-          <small>Initial market focus</small>
-        </div>
-      </div>
-      <div class="dash-label">Illustrative market activity</div>
-      <div class="dash-chart">
-        <div class="bar" style="height:35%"></div>
-        <div class="bar" style="height:52%"></div>
-        <div class="bar" style="height:43%"></div>
-        <div class="bar" style="height:72%"></div>
-        <div class="bar" style="height:61%"></div>
-        <div class="bar" style="height:88%"></div>
-        <div class="bar" style="height:76%"></div>
-      </div>
-      <div style="margin-top:20px;font-size:13px;font-weight:700;">Explore international markets</div>
-      <div class="market-list">
-        <div class="market-row"><span>🇬🇧 United Kingdom</span><span>Explore →</span></div>
-        <div class="market-row"><span>🇨🇳 China</span><span>Explore →</span></div>
-        <div class="market-row"><span>🌍 Global markets</span><span>Explore →</span></div>
-      </div>
-      <small style="display:block;margin-top:15px;color:#8793a5;font-size:10px;">Illustrative interface. Live market data not yet connected.</small>
-    </div>
+ <div class="container hero-grid">
+  <div>
+   <div class="eyebrow">Global trade intelligence · Powered by AI</div>
+   <h1>Navigate the world of business. <span>Without borders.</span></h1>
+   <p class="hero-copy">Discover new markets, identify international buyers and build your next growth strategy with one intelligent trade platform.</p>
+   <div class="hero-actions">
+    <a class="btn" href="#platform">Explore the platform →</a>
+    <a class="btn btn-ghost" href="#solutions">Discover solutions</a>
+   </div>
+   <div class="hero-note"><span>●</span> Designed for international business. Starting with UK–China trade.</div>
   </div>
+
+  <div class="map-panel">
+   <div class="map-frame">
+    <div class="map-heading">
+     <strong>Global Trade Network</strong>
+     <span class="live-label">PLATFORM CONCEPT</span>
+    </div>
+    <div class="map-sub">A connected world of commercial opportunity</div>
+
+    <svg class="world" viewBox="0 0 720 360" role="img" aria-label="Illustrative world map with trade connections between the UK, China and other regions">
+     <defs>
+      <radialGradient id="glow"><stop stop-color="#56c9ed" stop-opacity=".28"/><stop offset="1" stop-color="#56c9ed" stop-opacity="0"/></radialGradient>
+     </defs>
+     <ellipse cx="365" cy="180" rx="330" ry="155" fill="url(#glow)"/>
+     <path class="land" d="M62 93l27-26 47-8 22 16 36-2 27 20-8 26-30 7-8 27-24 8-15 31-23-8-10-32-27-11-17-28z"/>
+     <path class="land" d="M177 208l27-16 30 13 19 35-8 36-21 37-18-12-10-42-18-24z"/>
+     <path class="land" d="M306 74l26-20 28 5 8 23-21 17-27-4z"/>
+     <path class="land" d="M333 118l33-16 38 10 21 35-9 48-26 44-22 51-21-10-17-50-19-31 2-43z"/>
+     <path class="land" d="M385 77l33-25 65-13 49 15 46 2 38 26-15 28-40 2-21 22-42-6-24 22-35-14-31 6-30-24z"/>
+     <path class="land" d="M480 187l36-18 43 10 20 35-28 36-40-4-28-26z"/>
+     <path class="land" d="M614 244l26-8 24 17-13 22-32-5z"/>
+     <path class="land" d="M278 67l9-10 10 8-4 15-12 3z"/>
+     <path class="land" d="M350 48l9-11 10 7-5 13z"/>
+     <path class="route" d="M290 85 Q355 -10 447 113"/>
+     <path class="route2" d="M290 85 Q160 15 123 135"/>
+     <path class="route" d="M290 85 Q410 160 522 203"/>
+     <path class="route2" d="M123 135 Q310 245 447 113"/>
+     <path class="route" d="M447 113 Q545 30 623 265"/>
+     <circle class="node" cx="290" cy="85" r="6"/>
+     <circle class="node" cx="447" cy="113" r="7"/>
+     <circle class="node" cx="123" cy="135" r="5"/>
+     <circle class="node" cx="522" cy="203" r="5"/>
+     <circle class="node" cx="623" cy="265" r="5"/>
+     <g fill="#d7e9ff" font-size="11" font-weight="700">
+      <text x="252" y="68">UK</text>
+      <text x="456" y="101">CHINA</text>
+      <text x="75" y="124">N. AMERICA</text>
+      <text x="535" y="195">ASIA</text>
+     </g>
+    </svg>
+
+    <div class="map-legend">
+     <span>Trade connections</span>
+     <span style="color:#9db3d0">Illustrative global network</span>
+    </div>
+    <div class="map-stats">
+     <div class="map-stat"><small>Starting focus</small><strong>UK ↔ CN</strong></div>
+     <div class="map-stat"><small>Platform scope</small><strong>Global</strong></div>
+     <div class="map-stat"><small>Core capability</small><strong>AI tools</strong></div>
+    </div>
+   </div>
+   <div class="floating-note"><strong>Think beyond borders.</strong> Build international connections.</div>
+  </div>
+ </div>
 </header>
 
 <div class="trust">
-  <div class="container">
-    <p>One platform. A world of possibilities.</p>
-    <div class="trust-items">
-      <span>Market Intelligence</span>
-      <span>Buyer Discovery</span>
-      <span>Trade Communication</span>
-      <span>Market Expansion</span>
-    </div>
-  </div>
+ <div class="container trust-inner">
+  <span class="trust-label">One intelligent platform</span>
+  <span class="trust-item">◈ Market Intelligence</span>
+  <span class="trust-item">◎ Buyer Discovery</span>
+  <span class="trust-item">文 Trade Communication</span>
+  <span class="trust-item">↗ Expansion Strategy</span>
+ </div>
 </div>
 
-<section id="features">
-  <div class="container">
-    <div class="section-heading">
-      <div class="eyebrow">OUR SOLUTIONS</div>
-      <h2>Everything you need to navigate global trade.</h2>
-      <p>Bring research, opportunity discovery and international business planning together in one intelligent platform.</p>
-    </div>
-
-    <div class="features-grid">
-      <div class="feature">
-        <div class="feature-icon">⌕</div>
-        <h3>Market Intelligence</h3>
-        <p>Explore overseas markets, investigate demand and understand competitive landscapes before entering new territories.</p>
-        <a href="#contact">Explore solution →</a>
-      </div>
-      <div class="feature">
-        <div class="feature-icon">◎</div>
-        <h3>Buyer Discovery</h3>
-        <p>Research potential international customers, importers and distributors to develop new business opportunities.</p>
-        <a href="#contact">Explore solution →</a>
-      </div>
-      <div class="feature">
-        <div class="feature-icon">文</div>
-        <h3>AI Trade Assistant</h3>
-        <p>Prepare professional business communications in English and Mandarin for international trade relationships.</p>
-        <a href="#contact">Explore solution →</a>
-      </div>
-      <div class="feature">
-        <div class="feature-icon">↗</div>
-        <h3>Expansion Planning</h3>
-        <p>Turn international ambitions into structured market-entry plans, research priorities and actionable strategies.</p>
-        <a href="#contact">Explore solution →</a>
-      </div>
-    </div>
+<section class="section dashboard-section" id="platform">
+ <div class="container">
+  <div class="heading">
+   <div class="eyebrow">Inside ExportPilot AI</div>
+   <h2>Your international business command centre.</h2>
+   <p>A unified workspace concept for market research, international opportunities and business development.</p>
   </div>
+
+  <div class="dash-shell">
+   <div class="dash-topbar">
+    <div class="dash-brand">EXPORTPILOT <span>INTELLIGENCE</span></div>
+    <div class="dash-actions"><span class="dash-date">Platform demonstration</span><span class="dash-pill">DEMO VIEW</span></div>
+   </div>
+   <div class="dash-body">
+    <aside class="dash-side">
+     <div class="side-label">WORKSPACE</div>
+     <div class="side-link active">◈ Overview</div>
+     <div class="side-link">⌕ Market research</div>
+     <div class="side-link">◎ Buyer discovery</div>
+     <div class="side-link">文 Trade assistant</div>
+     <div class="side-link">↗ Expansion planner</div>
+     <div class="side-label">MARKETS</div>
+     <div class="side-link">🇬🇧 United Kingdom</div>
+     <div class="side-link">🇨🇳 China</div>
+     <div class="side-link">🌐 Global</div>
+    </aside>
+
+    <div class="dash-main">
+     <div class="dash-welcome">
+      <div><h3>Global Trade Overview</h3><p>Your international opportunity workspace</p></div>
+      <span class="dash-pill">ILLUSTRATIVE DATA</span>
+     </div>
+
+     <div class="dash-grid">
+      <div class="metric"><small>Markets in focus</small><strong>02</strong><em>UK + China</em></div>
+      <div class="metric"><small>Research workspace</small><strong>01</strong><em>Demo project</em></div>
+      <div class="metric"><small>AI capabilities</small><strong>04</strong><em>Planned tools</em></div>
+      <div class="metric"><small>Global reach</small><strong>∞</strong><em>Expansion potential</em></div>
+     </div>
+
+     <div class="dash-lower">
+      <div class="panel">
+       <div class="panel-head"><strong>Illustrative trade activity</strong><span>Concept chart</span></div>
+       <svg class="chart-svg" viewBox="0 0 530 190" role="img" aria-label="Illustrative trade activity line chart">
+        <defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#3478f6" stop-opacity=".25"/><stop offset="1" stop-color="#3478f6" stop-opacity="0"/></linearGradient></defs>
+        <g stroke="#edf1f6" stroke-width="1">
+         <path d="M35 25H515 M35 65H515 M35 105H515 M35 145H515"/>
+        </g>
+        <g fill="#8997aa" font-size="10">
+         <text x="3" y="28">100</text><text x="9" y="68">75</text><text x="9" y="108">50</text><text x="9" y="148">25</text>
+         <text x="35" y="173">JAN</text><text x="125" y="173">FEB</text><text x="215" y="173">MAR</text><text x="305" y="173">APR</text><text x="395" y="173">MAY</text><text x="485" y="173">JUN</text>
+        </g>
+        <path d="M35 125 L125 106 L215 114 L305 76 L395 88 L485 39 L485 145 L35 145Z" fill="url(#area)"/>
+        <path d="M35 125 L125 106 L215 114 L305 76 L395 88 L485 39" fill="none" stroke="#3478f6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <g fill="#fff" stroke="#3478f6" stroke-width="3">
+         <circle cx="35" cy="125" r="4"/><circle cx="125" cy="106" r="4"/><circle cx="215" cy="114" r="4"/><circle cx="305" cy="76" r="4"/><circle cx="395" cy="88" r="4"/><circle cx="485" cy="39" r="4"/>
+        </g>
+       </svg>
+       <div class="disclaimer">Illustrative visualisation only. No live trade statistics are currently connected.</div>
+      </div>
+      <div class="panel">
+       <div class="panel-head"><strong>Market focus</strong><span>Initial regions</span></div>
+       <div class="country"><strong>🇬🇧 United Kingdom</strong><i>Focus</i></div>
+       <div class="country"><strong>🇨🇳 China</strong><i>Focus</i></div>
+       <div class="country"><strong>🇩🇪 Germany</strong><span>Future</span></div>
+       <div class="country"><strong>🇺🇸 United States</strong><span>Future</span></div>
+       <div class="country"><strong>🇸🇬 Singapore</strong><span>Future</span></div>
+      </div>
+     </div>
+
+     <div class="dash-bottom">
+      <div class="panel">
+       <div class="panel-head"><strong>Buyer discovery workspace</strong><span>Preview</span></div>
+       <div class="buyer-row"><span><span class="buyer-name">Importer research</span><span class="buyer-type">Identify potential customers</span></span><span class="buyer-status">Planned</span></div>
+       <div class="buyer-row"><span><span class="buyer-name">Distributor research</span><span class="buyer-type">Explore distribution partners</span></span><span class="buyer-status">Planned</span></div>
+      </div>
+      <div class="panel">
+       <div class="panel-head"><strong>AI trade assistant</strong><span>Preview</span></div>
+       <div class="buyer-row"><span><span class="buyer-name">English communication</span><span class="buyer-type">Professional business writing</span></span><span class="buyer-status">Planned</span></div>
+       <div class="buyer-row"><span><span class="buyer-name">Mandarin communication</span><span class="buyer-type">Cross-border communication</span></span><span class="buyer-status">Planned</span></div>
+      </div>
+     </div>
+     <div class="disclaimer">This is a visual platform demonstration. Figures and chart elements are illustrative, not verified market data.</div>
+    </div>
+   </div>
+  </div>
+ </div>
 </section>
 
-<section class="dark-section" id="markets">
-  <div class="container">
-    <div class="section-heading">
-      <div class="eyebrow">OUR INITIAL FOCUS</div>
-      <h2>Connecting the UK and China.</h2>
-      <p>Two major economies. New commercial possibilities. One intelligent platform designed with international expansion in mind.</p>
-    </div>
-
-    <div class="market-grid">
-      <div class="market-card">
-        <div class="flag">🇬🇧</div>
-        <h3>United Kingdom</h3>
-        <p>Helping British businesses research overseas opportunities and develop international customer relationships.</p>
-        <ul>
-          <li>Overseas market research</li>
-          <li>International buyer identification</li>
-          <li>Export opportunity planning</li>
-        </ul>
-      </div>
-      <div class="market-card">
-        <div class="flag">🇨🇳</div>
-        <h3>China</h3>
-        <p>Supporting businesses exploring the Chinese market and opportunities to connect with international partners.</p>
-        <ul>
-          <li>Chinese market exploration</li>
-          <li>English–Mandarin communication</li>
-          <li>International business development</li>
-        </ul>
-      </div>
-    </div>
+<section class="section" id="solutions">
+ <div class="container">
+  <div class="heading">
+   <div class="eyebrow">The platform</div>
+   <h2>Four capabilities. One global vision.</h2>
+   <p>Bring your international business research and development activities together in one place.</p>
   </div>
+  <div class="features">
+   <article class="feature">
+    <div class="feature-number">01 / RESEARCH</div>
+    <div class="feature-icon">⌕</div>
+    <h3>Market Intelligence</h3>
+    <p>Research overseas markets, explore industry conditions and assess potential opportunities before entering new territories.</p>
+    <a href="#contact">Discover more →</a>
+   </article>
+   <article class="feature">
+    <div class="feature-number">02 / CONNECT</div>
+    <div class="feature-icon">◎</div>
+    <h3>Buyer Discovery</h3>
+    <p>Identify potential importers, distributors and international business customers through structured research.</p>
+    <a href="#contact">Discover more →</a>
+   </article>
+   <article class="feature">
+    <div class="feature-number">03 / COMMUNICATE</div>
+    <div class="feature-icon">文</div>
+    <h3>AI Trade Assistant</h3>
+    <p>Prepare professional business correspondence and support English–Mandarin trade communication.</p>
+    <a href="#contact">Discover more →</a>
+   </article>
+   <article class="feature">
+    <div class="feature-number">04 / EXPAND</div>
+    <div class="feature-icon">↗</div>
+    <h3>Expansion Planner</h3>
+    <p>Turn research into structured market-entry strategies, commercial priorities and international growth plans.</p>
+    <a href="#contact">Discover more →</a>
+   </article>
+  </div>
+ </div>
 </section>
 
-<section id="how">
-  <div class="container">
-    <div class="section-heading">
-      <div class="eyebrow">HOW IT WORKS</div>
-      <h2>From opportunity to international growth.</h2>
-      <p>A clear approach to researching, understanding and planning your next international move.</p>
-    </div>
-    <div class="steps">
-      <div class="step">
-        <div class="step-number">01 — DISCOVER</div>
-        <h3>Identify opportunities</h3>
-        <p>Explore potential markets, industries and international customer segments.</p>
-      </div>
-      <div class="step">
-        <div class="step-number">02 — RESEARCH</div>
-        <h3>Understand your market</h3>
-        <p>Gather intelligence and investigate potential customers, competitors and trade requirements.</p>
-      </div>
-      <div class="step">
-        <div class="step-number">03 — EXPAND</div>
-        <h3>Plan your next move</h3>
-        <p>Build a structured international business development and market-entry strategy.</p>
-      </div>
-    </div>
+<section class="section dark" id="markets">
+ <div class="container">
+  <div class="heading">
+   <div class="eyebrow">Our starting point</div>
+   <h2>Bringing two major markets closer.</h2>
+   <p>Beginning with the UK and China, with a longer-term ambition to support international business worldwide.</p>
   </div>
+  <div class="market-grid">
+   <div class="market-card">
+    <div class="flag">🇬🇧</div>
+    <h3>United Kingdom</h3>
+    <p>Helping British businesses investigate international demand, research potential buyers and develop export opportunities.</p>
+    <div class="market-points"><span>Export research</span><span>Buyer identification</span><span>Market entry</span></div>
+   </div>
+   <div class="market-card">
+    <div class="flag">🇨🇳</div>
+    <h3>China</h3>
+    <p>Supporting businesses exploring Chinese markets, commercial relationships and international trade communication.</p>
+    <div class="market-points"><span>Market exploration</span><span>Mandarin support</span><span>Business development</span></div>
+   </div>
+  </div>
+ </div>
 </section>
 
-<section class="pricing" id="pricing">
-  <div class="container">
-    <div class="section-heading">
-      <div class="eyebrow">PLATFORM ACCESS</div>
-      <h2>Built to grow with your business.</h2>
-      <p>We are developing flexible access options for businesses at different stages of their international journey.</p>
-    </div>
-    <div class="pricing-card">
-      <h3>Find the right way to expand.</h3>
-      <p>Explore the platform and discover what international trade intelligence could do for your business.</p>
-      <ul>
-        <li>AI-powered market research tools</li>
-        <li>International buyer discovery support</li>
-        <li>English and Mandarin trade assistance</li>
-        <li>Structured market expansion planning</li>
-      </ul>
-      <a href="#contact" class="btn">Register your interest →</a>
-      <p style="font-size:11px;margin-top:15px;">Subscription plans coming soon.</p>
-    </div>
+<section class="section" id="how">
+ <div class="container">
+  <div class="heading">
+   <div class="eyebrow">A smarter approach</div>
+   <h2>From research to international opportunity.</h2>
+   <p>A straightforward process to help businesses make more informed international decisions.</p>
   </div>
+  <div class="process">
+   <div class="process-card">
+    <div class="process-num">01 — DISCOVER</div>
+    <h3>Find your opportunity</h3>
+    <p>Identify potential markets, international sectors and customer segments relevant to your product or service.</p>
+   </div>
+   <div class="process-card">
+    <div class="process-num">02 — UNDERSTAND</div>
+    <h3>Research your market</h3>
+    <p>Investigate potential customers, competitors, regulations and market conditions.</p>
+   </div>
+   <div class="process-card">
+    <div class="process-num">03 — PLAN</div>
+    <h3>Prepare to expand</h3>
+    <p>Develop an informed international business strategy and prioritise your next steps.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section pricing" id="pricing">
+ <div class="container">
+  <div class="heading">
+   <div class="eyebrow">Platform access</div>
+   <h2>Designed to grow with your ambitions.</h2>
+   <p>Our platform is being developed to support businesses at different stages of international expansion.</p>
+  </div>
+  <div class="price-card">
+   <h3>Explore international possibilities.</h3>
+   <p>We're developing flexible platform access and subscription options.</p>
+   <div class="price-list">
+    <span>AI market research</span><span>Buyer discovery</span>
+    <span>Trade communication</span><span>Expansion planning</span>
+    <span>UK–China market focus</span><span>Future global coverage</span>
+   </div>
+   <a class="btn" href="#contact">Register your interest →</a>
+   <p style="font-size:10px">Pricing and subscriptions will be announced as the platform develops.</p>
+  </div>
+ </div>
 </section>
 
 <section class="cta" id="contact">
-  <div class="container">
-    <div class="eyebrow">YOUR NEXT MARKET STARTS HERE</div>
-    <h2>Think globally. Trade intelligently.</h2>
-    <p>Discover how ExportPilot AI can support your international business ambitions.</p>
-    <a href="mailto:hello@exportpilot.ai" class="btn" style="background:white;color:#1749bb;border-color:white;">Get in touch →</a>
-  </div>
+ <div class="container">
+  <div class="eyebrow">Your next market starts here</div>
+  <h2>Think globally. Trade intelligently.</h2>
+  <p>Explore a smarter approach to international business development.</p>
+  <a class="btn btn-light" href="mailto:hello@exportpilot.ai">Contact ExportPilot AI →</a>
+ </div>
 </section>
 
 <footer>
-  <div class="container footer-content">
-    <div>
-      <a href="#" class="logo">ExportPilot<span> AI</span></a>
-      <p>Intelligent tools for international business.</p>
-      <p>© 2026 ExportPilot AI. All rights reserved.</p>
-    </div>
-    <div class="footer-links">
-      <a href="#features">Solutions</a>
-      <a href="#markets">Markets</a>
-      <a href="#how">About</a>
-      <a href="#contact">Contact</a>
-    </div>
+ <div class="container footer-inner">
+  <div>
+   <a href="#" class="logo">ExportPilot<span> AI</span></a>
+   <p>Intelligent tools for international business.</p>
+   <p>© 2026 ExportPilot AI. All rights reserved.</p>
   </div>
+  <div class="footer-links">
+   <a href="#platform">Platform</a><a href="#solutions">Solutions</a>
+   <a href="#markets">Markets</a><a href="#contact">Contact</a>
+  </div>
+ </div>
 </footer>
 
 <script>
-function toggleMenu() {
-  document.getElementById("navLinks").classList.toggle("open");
+function toggleMenu(){
+ document.getElementById("navlinks").classList.toggle("open");
 }
-
-document.querySelectorAll("#navLinks a").forEach(link => {
-  link.addEventListener("click", () => {
-    document.getElementById("navLinks").classList.remove("open");
-  });
+document.querySelectorAll("#navlinks a").forEach(function(link){
+ link.addEventListener("click",function(){
+  document.getElementById("navlinks").classList.remove("open");
+ });
 });
 </script>
 
